@@ -38,10 +38,11 @@ On the kit's practice set: **16.4 moves on average**
 (16, 17, 16, 15, 17, 16, 16, 17, 17, 17), graded by the official scorer at
 **843,270** out of 1,000,000 — against the house baseline (two-phase 1.0.0) at 564,967.
 
-Single run on the practice set: about 8 s, peak RSS about 260 MB. The search quotas are
-sized for the grading container (1 CPU, 60 s, 512 MB): the first entry ran longer than
-the wall on the server with the original quotas, so every stage now asks for about a
-quarter of the nodes and the search ends well inside the budget.
+Single run on the practice set: about 1.3 s, peak RSS about 177 MB, and under 10 s in a
+container capped at 0.2 CPU. The pruning data the search leans on is embedded in this
+file rather than built at start-up, and the exact phase-one table is folded with all
+sixteen symmetries, which is what makes the run short enough to finish well inside the
+grader's 60 s wall.
 
 ## License
 
