@@ -801,7 +801,7 @@ function phaseOne(tw: number, fl: number, sl: number, left: number, last: number
 
 // Quotas count deterministic work. The regular portfolio has a per-cube
 // cap, and the broad finishing pass shares fixed pools across the batch.
-const BASE_QUOTA = 58_000_000;
+const BASE_QUOTA = 16_000_000;
 let baseLeft = 0;
 // In the unlikely event that the short-solution portfolio finds nothing,
 // construct a solution without depending on its search budgets. Phase one
@@ -923,7 +923,7 @@ function constructiveSolution(root: View): number[] {
   return moves;
 }
 
-const VIEW_BUDGET = 4_000_000;
+const VIEW_BUDGET = 2_500_000;
 const PREMOVE_BUDGET = 230_000;
 const DOUBLE_BUDGET = 22_000;
 function prepend(cube: State, m: number, out: State): void {
@@ -1140,7 +1140,6 @@ function solveInitial(views: View[]): number[] {
     [2, 10, DOUBLE_BUDGET, 12],
     [3, 8, 4000, 10],
     [4, 8, 850, 9],
-    [5, 7, 850, 8],
   ];
   for (const [length, start, limit, depth] of stages) {
     if (baseLeft <= 0) break;
@@ -1241,8 +1240,8 @@ for (const id of readdirSync(INPUT).sort()) {
   instances.push({ id, views, solution: solveInitial(views) });
 }
 
-improveBatch(instances, 6, 8, 220, { nodes: 30_000_000, suffixes: 39_000_000 }, 17);
-improveBatch(instances, 5, 9, 350, { nodes: 20_000_000, suffixes: 3_500_000 }, 17);
+improveBatch(instances, 6, 8, 220, { nodes: 8_000_000, suffixes: 8_000_000 }, 17);
+improveBatch(instances, 5, 9, 350, { nodes: 6_000_000, suffixes: 1_200_000 }, 17);
 
 for (const { id, solution } of instances) {
   mkdirSync(join(OUTPUT, id), { recursive: true });

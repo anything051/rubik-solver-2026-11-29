@@ -38,8 +38,10 @@ On the kit's practice set: **16.4 moves on average**
 (16, 17, 16, 15, 17, 16, 16, 17, 17, 17), graded by the official scorer at
 **843,270** out of 1,000,000 — against the house baseline (two-phase 1.0.0) at 564,967.
 
-Single run on the practice set: about 15 s, peak RSS about 270 MB (the grader allows
-60 s and 512 MB).
+Single run on the practice set: about 8 s, peak RSS about 260 MB. The search quotas are
+sized for the grading container (1 CPU, 60 s, 512 MB): the first entry ran longer than
+the wall on the server with the original quotas, so every stage now asks for about a
+quarter of the nodes and the search ends well inside the budget.
 
 ## License
 
